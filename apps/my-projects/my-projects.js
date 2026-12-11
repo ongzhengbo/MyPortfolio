@@ -2,6 +2,33 @@ window.PortfolioApps = window.PortfolioApps || {};
 
 const projectsData = [
   {
+    id: 'overboard',
+    title: 'OVERBOARD!',
+    shortDesc: 'A multiplayer Roblox arcade racer where players build floating courses, race jet skis, and add hazards between rounds.',
+    fullDesc: `<p>OVERBOARD! is a multiplayer jet ski racer where the course changes between rounds. Players place floating track pieces, race the route they built, then add obstacles for the next run.</p>
+      <p>Wave-driven handling and an off-course countdown put pressure on riders to stay within the buoys. Checkpoints give riders a chance to rejoin the race. Between matches, players can customize their jet skis in the garage.</p>`,
+    tags: ['Roblox Studio', 'Luau', 'Multiplayer', 'Arcade Racing', 'Rojo'],
+    images: [
+      'assets/projects/overboard/tsunami-cover.webp',
+      'assets/projects/overboard/pirate-ship.webp',
+      'assets/projects/overboard/whale-slam.webp',
+      'assets/projects/overboard/main-menu.webp',
+      'assets/projects/overboard/shop.webp'
+    ],
+    imageDescriptions: [
+      'Promotional artwork of two jet skis racing ahead of a breaking wave',
+      'Roblox Studio promotional image of jet skis passing a pirate ship',
+      'Roblox Studio promotional image of a whale breaching next to jet ski racers',
+      'In-game main menu with a jet ski on the ocean',
+      'In-game shop with a jet ski preview and vehicle selection'
+    ],
+    status: 'In Development',
+    year: '2026',
+    team: 'Team Project',
+    role: 'Game Developer',
+    featured: true
+  },
+  {
     id: 'wahhotsia',
     title: 'WahHotSia',
     shortDesc: "A social 3D room-building game where players design rooms, receive suggestions, visualize wind flow, and explore other players' creations.",
@@ -118,6 +145,10 @@ class MyProjectsApp {
     return this.getProjectImages(project)[0] || '';
   }
 
+  getImageDescription(project, index) {
+    return project.imageDescriptions?.[index] || (index === 0 ? project.title : `${project.title} image ${index + 1}`);
+  }
+
   getExtraImages(project) {
     return this.getProjectImages(project).slice(1);
   }
@@ -137,7 +168,7 @@ class MyProjectsApp {
     return extraImages.map((image, index) => `
       <img
         src="${image}"
-        alt="${project.title} screenshot ${index + 1}"
+        alt="${this.getImageDescription(project, index + 1)}"
         loading="lazy"
         onclick="event.stopPropagation(); window.PortfolioApps['My Projects'].setSteamHeroMedia('${project.id}', ${index + 1})"
         onerror="this.style.display='none'"
@@ -204,7 +235,7 @@ class MyProjectsApp {
     return `
       <div class="steam-hero-container" id="steamHero" data-project-id="${project.id}">
         <div class="steam-hero-media">
-          <img src="${mainImage}" alt="${project.title}" loading="lazy" onerror="this.style.display='none'">
+          <img src="${mainImage}" alt="${this.getImageDescription(project, 0)}" loading="lazy" onerror="this.style.display='none'">
         </div>
 
         <div class="steam-hero-info">
@@ -221,9 +252,9 @@ class MyProjectsApp {
           </div>
 
           <div class="steam-hero-meta">
-            <div>Status: <span>${project.status}</span></div>
-            <div>Year: <span>${project.year}</span></div>
-            <div>Team: <span>${project.team}</span></div>
+            <div>Status: <span data-meta="status">${project.status}</span></div>
+            <div>Year: <span data-meta="year">${project.year}</span></div>
+            <div>Team: <span data-meta="team">${project.team}</span></div>
           </div>
         </div>
       </div>
@@ -237,7 +268,7 @@ class MyProjectsApp {
     return `
       <div class="steam-game-card" data-project-id="${project.id}" onclick="window.PortfolioApps['My Projects'].openSteamDetail('${project.id}')">
         <div class="steam-game-thumb">
-          <img src="${mainImage}" alt="${project.title}" loading="lazy" onerror="this.style.display='none'">
+          <img src="${mainImage}" alt="${this.getImageDescription(project, 0)}" loading="lazy" onerror="this.style.display='none'">
 
           ${extraImages.length > 0 ? `<div class="steam-image-count">+${extraImages.length}</div>` : ''}
 
@@ -260,9 +291,15 @@ class MyProjectsApp {
               <span class="steam-price-final">${project.year}</span>
             </div>
 
+            ${project.videoUrl ? `
             <a href="${project.videoUrl}" target="_blank" rel="noopener" class="steam-btn-green" onclick="event.stopPropagation()">
               ▶ Watch
             </a>
+            ` : `
+              <button type="button" class="steam-btn-green" onclick="event.stopPropagation(); window.PortfolioApps['My Projects'].openSteamDetail('${project.id}')">
+                View Project
+              </button>
+            `}
           </div>
         </div>
 
@@ -361,12 +398,17 @@ class MyProjectsApp {
     if (!hero) return;
 
     hero.dataset.projectId = project.id;
-    hero.querySelector('.steam-hero-media img').src = this.getMainImage(project);
-    hero.querySelector('.steam-hero-media img').style.display = 'block';
+    const heroImage = hero.querySelector('.steam-hero-media img');
+    heroImage.src = this.getMainImage(project);
+    heroImage.alt = this.getImageDescription(project, 0);
+    heroImage.style.display = 'block';
     hero.querySelector('.steam-hero-title').textContent = project.title;
     hero.querySelector('.steam-hero-desc').textContent = project.shortDesc;
     hero.querySelector('.steam-hero-tags').innerHTML = project.tags.map(tag => `<span class="steam-tag">${tag}</span>`).join('');
     hero.querySelector('.steam-hero-screenshots').innerHTML = this.renderSteamScreenshotGrid(project, 4);
+    hero.querySelectorAll('[data-meta]').forEach(field => {
+      field.textContent = project[field.dataset.meta];
+    });
 
     document.querySelectorAll('.steam-carousel-dot').forEach((dot, i) => {
       dot.classList.toggle('active', i === index);
@@ -387,6 +429,7 @@ class MyProjectsApp {
     if (!heroImage) return;
 
     heroImage.src = image;
+    heroImage.alt = this.getImageDescription(project, imageIndex);
     heroImage.style.display = 'block';
 
     hero.querySelectorAll('.steam-hero-screenshots img').forEach((img, i) => {
@@ -420,11 +463,11 @@ class MyProjectsApp {
       const sidebarImage = document.getElementById('steamDetailSidebarImg');
 
       detailMedia.src = mainImage;
-      detailMedia.alt = project.title;
+      detailMedia.alt = this.getImageDescription(project, 0);
       detailMedia.style.display = 'block';
 
       sidebarImage.src = mainImage;
-      sidebarImage.alt = project.title;
+      sidebarImage.alt = this.getImageDescription(project, 0);
       sidebarImage.style.display = 'block';
 
       document.getElementById('steamDetailStatus').textContent = project.status;
@@ -432,14 +475,20 @@ class MyProjectsApp {
       document.getElementById('steamDetailTeam').textContent = project.team;
       document.getElementById('steamDetailRole').textContent = project.role;
       document.getElementById('steamDetailTags').innerHTML = project.tags.map(t => `<span class="steam-tag">${t}</span>`).join(' ');
-      document.getElementById('steamDetailVideoBtn').href = project.videoUrl;
+      const videoButton = document.getElementById('steamDetailVideoBtn');
+      videoButton.hidden = !project.videoUrl;
+      if (project.videoUrl) {
+        videoButton.href = project.videoUrl;
+      } else {
+        videoButton.removeAttribute('href');
+      }
       document.getElementById('steamDetailDesc').innerHTML = `<h3>About This Project</h3>${project.fullDesc}`;
 
       const thumbsContainer = document.getElementById('steamDetailThumbs');
       thumbsContainer.innerHTML = galleryImages.map((image, index) => `
         <img
           src="${image}"
-          alt="${project.title} image ${index + 1}"
+          alt="${this.getImageDescription(project, index)}"
           class="${index === 0 ? 'active' : ''}"
           onclick="window.PortfolioApps['My Projects'].setSteamDetailMediaByIndex('${project.id}', ${index})"
           onerror="this.style.display='none'"
@@ -455,14 +504,15 @@ class MyProjectsApp {
     const image = this.getProjectImages(project)[imageIndex];
     if (!image) return;
 
-    this.setSteamDetailMedia(image, imageIndex);
+    this.setSteamDetailMedia(image, imageIndex, this.getImageDescription(project, imageIndex));
   }
 
-  setSteamDetailMedia(src, activeIndex = -1) {
+  setSteamDetailMedia(src, activeIndex = -1, description) {
     const media = document.getElementById('steamDetailMedia');
 
     if (media) {
       media.src = src;
+      if (description) media.alt = description;
       media.style.display = 'block';
     }
 
