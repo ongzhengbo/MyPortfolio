@@ -26,13 +26,15 @@ class DesktopApp {
       'Demo Reel': { width: 900, height: 560, minWidth: 560, minHeight: 380 }
     };
 
-    // Per-window decoration config: image, position, scale
-    // Format: { image: 'path', top: 'px/%', right: 'px/%', width: 'px', height: 'px', opacity: 0-1 }
+    // Per-window tiger that sits on the window's top edge.
+    // imgW/imgH: the PNG's pixel size. ground: the pixel row in the PNG that should
+    // touch the window edge (anything below it, like a dangling paw, hangs over the title bar).
+    // width: rendered width in px; height and top are worked out from these.
     this.windowDecor = {
-      'About Me': { image: 'assets/decor/tigerIcon1.png', top: '-64px', right: '144px', width: '80px', height: '68px', opacity: 1 },
-      'My Projects': { image: 'assets/decor/tigerIcon2.png', top: '-83px', right: '144px', width: '80px', height: '86px', opacity: 1 },
-      'Certificate': { image: 'assets/decor/tigerIcon4.png', top: '-41px', right: '144px', width: '100px', height: '48px', opacity: 1 },
-      'Demo Reel': { image: 'assets/decor/tigerIcon3.png', top: '-63px', right: '144px', width: '90px', height: '68px', opacity: 1 }
+      'About Me': { image: 'assets/decor/tigerIcon1.png', imgW: 810, imgH: 692, ground: 604, width: 80, right: '144px', opacity: 1 },
+      'My Projects': { image: 'assets/decor/tigerIcon2.png', imgW: 614, imgH: 660, ground: 355, width: 80, right: '144px', opacity: 1 },
+      'Certificate': { image: 'assets/decor/tigerIcon4.png', imgW: 933, imgH: 451, ground: 330, width: 100, right: '144px', opacity: 1 },
+      'Demo Reel': { image: 'assets/decor/tigerIcon3.png', imgW: 613, imgH: 463, ground: 410, width: 90, right: '144px', opacity: 1 }
     };
 
     this.resizedWindow = null;
@@ -268,7 +270,7 @@ openWindow(appName) {
 
   const finalTop = Math.max(
     screenPadding,
-    Math.abs(parseFloat(this.windowDecor[appName]?.top) || 0) + 10,
+    (this.getDecorBox(appName)?.rise || 0) + 10,
     Math.round((window.innerHeight - taskbarHeight - finalHeight) / 2) + 32
   );
 
@@ -312,16 +314,28 @@ openWindow(appName) {
       return;
     }
 
+    const box = this.getDecorBox(appName);
     decorEl.style.display = 'block';
     decorEl.style.backgroundImage = `url('${cfg.image}')`;
-    decorEl.style.top = cfg.top || '-60px';
+    decorEl.style.top = `${box.top}px`;
     decorEl.style.right = cfg.right || '80px';
-    decorEl.style.width = cfg.width || '100px';
-    decorEl.style.height = cfg.height || '100px';
+    decorEl.style.width = `${box.width}px`;
+    decorEl.style.height = `${box.height}px`;
     decorEl.style.opacity = cfg.opacity !== undefined ? cfg.opacity : 0.9;
+    // The box has the image's own proportions, so the image fills it exactly.
+    decorEl.style.backgroundSize = '100% 100%';
+  }
 
-    // Optional: custom background-size (default 'contain' preserves aspect ratio)
-    decorEl.style.backgroundSize = cfg.size || 'contain';
+  // Size and offset of a window's tiger, so its ground row lands on the window's top edge.
+  getDecorBox(appName) {
+    const cfg = this.windowDecor[appName];
+    if (!cfg) return null;
+    const width = cfg.width;
+    const height = width * cfg.imgH / cfg.imgW;
+    const rise = height * cfg.ground / cfg.imgH;
+    // top: 0 is the top of the coloured title bar (just inside the window border),
+    // so the ground row lands exactly on the title bar.
+    return { width, height, rise, top: -rise };
   }
 
   // Swap decoration image when a window closes (called before close animation)
