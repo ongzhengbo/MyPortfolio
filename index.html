@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7efdf">
+  <meta name="description" content="Zheng Bo’s interactive game development portfolio. Explore projects built with Unity, Unreal Engine and Roblox.">
   <title>Zheng Bo — Portfolio</title>
   <link rel="stylesheet" href="styles.css?v=3">
   <link rel="stylesheet" href="apps/about-me/about-me.css?v=3">
@@ -10,17 +12,20 @@
   <link rel="stylesheet" href="apps/certificate/certificate.css?v=3">
   <link rel="stylesheet" href="apps/demo-reel/demo-reel.css?v=3">
   <base target="_blank">
+  <link rel="stylesheet" href="responsive.css?v=4">
+  <link rel="stylesheet" href="shell.css?v=2">
+  <link rel="stylesheet" href="mobile-apps.css?v=1">
 </head>
 <body>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
-  <div id="login-screen">
+  <div id="login-screen"><div class="ios-lock-head"><span aria-hidden="true">▣</span><p id="ios-lock-date"></p><time id="ios-lock-time"></time></div>
     <div class="login-panel">
       <div class="login-avatar">
         <img src="assets/pfp/tigerpng.png" alt="Avatar" id="login-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div class="login-avatar-fallback" style="display:none;">ZB</div>
       </div>
-      <h1 class="login-name">Zheng Bo Portfolio</h1>
+      <span class="welcome-eyebrow">WELCOME TO MY LITTLE WORLD</span><h1 class="login-name">Zheng Bo<span>Game developer. Curious creator.</span></h1><button class="enter-portfolio" id="enter-portfolio">Enter portfolio <span aria-hidden="true">↗</span></button><p class="welcome-note">A desktop to explore. A few games to discover.</p>
 
       <div class="password-wrap">
         <input type="password" id="password" placeholder="Enter Password" />
@@ -34,38 +39,37 @@
   <!-- ==================== DESKTOP ==================== -->
   <div id="desktop" style="display:none;">
 
-    <!-- Desktop Icons (Left Sidebar) -->
+
+    <header class="desktop-menubar"><a class="os-brand" href="#" target="_self" id="brand-home"><img src="assets/icons/old.png" alt="">ZB<span> / PORTFOLIO</span></a><nav aria-label="Quick navigation"><button data-open-app="My Projects">Projects</button><button data-open-app="About Me">About</button><a href="https://github.com/ongzhengbo" rel="noopener">GitHub ↗</a></nav><span class="menubar-note">Made with a little tiger energy.</span></header>
+    <div class="mobile-status" aria-label="Status bar"><span id="mobile-clock">9:41</span><div class="dynamic-island" aria-hidden="true"></div><span class="status-symbols" aria-hidden="true">▮▮▮ <svg viewBox="0 0 24 20"><path d="M2 6Q12 -2 22 6M6 10Q12 5 18 10M10 14Q12 12 14 14"/><circle cx="12" cy="17" r="1"/></svg><i></i></span></div>
+    <main class="home-content" id="home-content">
+      <section class="intro-widget"><div class="intro-topline"><span class="widget-label">PLAYER ONE</span><span class="location-label">Singapore · Game developer</span></div><h1>Hi, I’m Zheng Bo<span class="hello-dot">.</span></h1><p>I build games.<br>And the little things<br>that make them <em>feel good.</em></p><div class="intro-footer"><span>Gameplay · UI/UX · Tools</span><button data-open-app="About Me" aria-label="Meet Zheng Bo">Meet me <span aria-hidden="true">↗</span></button></div><img class="intro-tiger" src="assets/decor/tigerIcon1.png" alt="A playful tiger mascot"></section>
+      <button class="spotlight-widget" id="overboard-spotlight"><span class="spotlight-art"><img src="assets/projects/overboard/tsunami-cover.webp" alt="Jet skis racing in Overboard"></span><span class="spotlight-body"><span class="widget-label">ON MY WORKBENCH <span class="live-dot"></span></span><span class="spotlight-title">OVERBOARD! <span aria-hidden="true">↗</span></span><span class="spotlight-description">Build the course. Ride the chaos.</span><span class="spotlight-tags">Roblox · Luau · Multiplayer</span></span></button>
+      <div class="home-caption"><span>THE TOOLKIT</span><span>Pick an app. Have a look around.</span></div>
+    </main>
+    <!-- Portfolio applications -->
     <div id="desktop-icons">
-      <div class="desktop-icon" data-app="About Me">
+      <button type="button" class="desktop-icon" data-app="About Me">
         <img src="assets/icons/about-me.png" alt="About Me" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="icon-fallback" style="display:none;">👤</div>
-        <span>About Me</span>
-      </div>
-      <div class="desktop-icon" data-app="My Projects">
+        <div class="icon-fallback" style="display:none;">👤</div><span>About Me</span></button>
+      <button type="button" class="desktop-icon" data-app="My Projects">
         <img src="assets/icons/my-projects.png" alt="My Projects" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="icon-fallback" style="display:none;">💼</div>
-        <span>My Projects</span>
-      </div>
-      <div class="desktop-icon" data-app="Certificate">
+        <div class="icon-fallback" style="display:none;">💼</div><span>My Projects</span></button>
+      <button type="button" class="desktop-icon" data-app="Certificate">
         <img src="assets/icons/certificate.png" alt="Certificate" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="icon-fallback" style="display:none;">📜</div>
-        <span>Certificate</span>
-      </div>
-      <div class="desktop-icon" data-app="Demo Reel">
+        <div class="icon-fallback" style="display:none;">📜</div><span>Certificate</span></button>
+      <button type="button" class="desktop-icon" data-app="Demo Reel">
         <img src="assets/icons/demo-reel.png" alt="Demo Reel" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="icon-fallback" style="display:none;">🎬</div>
-        <span>Demo Reel</span>
-      </div>
+        <div class="icon-fallback" style="display:none;">🎬</div><span>Demo Reel</span></button>
     </div>
 
+    <div class="home-page-indicator" aria-hidden="true"><i></i><i></i></div><button id="mobile-home" aria-label="Return to home screen"><span>‹ Home</span><i></i></button>
     <!-- Windows Container -->
     <div id="windows-container"></div>
 
     <!-- Taskbar -->
-    <div id="taskbar">
-      <button id="start-btn" class="taskbar-item" title="Start">
-        <img src="assets/icons/file-explorer.png" alt="Start" onerror="this.style.display='none';this.parentElement.textContent='🪟';this.parentElement.style.fontSize='20px';">
-      </button>
+    <div id="taskbar"><div id="taskbar-main">
+      <button id="start-btn" class="taskbar-item" title="Start" aria-label="Start menu"><svg class="windows-logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"/></svg></button><button id="taskbar-search" aria-label="Search portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span><img src="assets/icons/old.png" alt=""></button>
 
       <!-- Pinned Apps -->
       <div id="taskbar-pinned">
@@ -86,7 +90,7 @@
       <div class="taskbar-divider"></div>
 
       <div id="taskbar-apps"></div>
-      <div id="taskbar-tray">
+      </div><div id="taskbar-tray">
         <span id="clock">19:36</span>
         <span id="date">05/27/2026</span>
       </div>
@@ -122,9 +126,16 @@
     </div>
   </div>
   <script src="apps/about-me/about-me.js?v=3"></script>
-  <script src="apps/my-projects/my-projects.js?v=4"></script>
+  <script src="apps/my-projects/my-projects.js?v=5"></script>
   <script src="apps/certificate/certificate.js?v=3"></script>
   <script src="apps/demo-reel/demo-reel.js?v=3"></script>
-  <script src="scripts.js?v=3"></script>
+  <script src="scripts.js?v=6"></script>
+
+  <section id="portfolio-search" class="system-panel" hidden role="dialog" aria-modal="true" aria-label="Search portfolio"><div class="system-panel-inner"><div class="search-heading"><label for="portfolio-search-input">Search</label><button class="panel-close" data-close-panel aria-label="Close search">Cancel</button></div><div class="system-search-field"><span aria-hidden="true">⌕</span><input id="portfolio-search-input" type="search" placeholder="Apps, games, and projects" autocomplete="off"></div><div id="portfolio-search-results"></div></div></section>
+  <section id="ios-library" hidden aria-label="App Library"><header><h1>App Library</h1><button id="library-search">⌕ Search apps & projects</button></header><div class="library-grid"></div><button id="library-back">‹ Home Screen</button></section>
+  <section id="ios-switcher" class="system-panel" hidden role="dialog" aria-modal="true" aria-label="Recent apps"><header><h2>Recent apps</h2><button class="panel-close" data-close-panel>Done</button></header><div class="switcher-cards"></div><p class="gesture-help">Tap an app to return · Swipe a card up to close</p></section>
+  <section id="ios-controls" class="system-panel" hidden role="dialog" aria-modal="true" aria-label="Control Center"><div class="control-sheet"><header><h2>Control Center</h2><button class="panel-close" data-close-panel aria-label="Close controls">×</button></header><div class="control-actions"><button id="ios-sound" aria-pressed="false">Sound<span>On</span></button><button id="ios-motion" aria-pressed="false">Reduce Motion<span>Off</span></button><button id="ios-lock">Lock Screen<span>↗</span></button></div><label for="ios-brightness">Screen brightness</label><input id="ios-brightness" type="range" min="30" max="100" value="100"><p>Swipe from the top right to open controls.</p></div></section><div class="screen-dimmer" aria-hidden="true"></div>
+  <script src="shell.js?v=2"></script>
+  <script src="mobile-apps.js?v=1"></script>
 </body>
 </html>

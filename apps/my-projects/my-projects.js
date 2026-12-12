@@ -189,17 +189,8 @@ class MyProjectsApp {
 
         <div class="app-content" style="padding:0;">
           <div class="steam-store-header">
-            <div class="steam-nav-bar">
-              <div class="steam-nav-item active">Your Store</div>
-              <div class="steam-nav-item">New & Noteworthy</div>
-              <div class="steam-nav-item">Categories</div>
-              <div class="steam-nav-item">Points Shop</div>
-              <div class="steam-nav-item">News</div>
-              <div class="steam-nav-item">Labs</div>
-            </div>
-
-            <div class="steam-featured-section">
-              <div class="steam-section-title">Featured & Recommended</div>
+            <div class="projects-heading"><span class="widget-label">SELECTED WORK</span><h1>Small worlds. Big ideas.</h1><p>A collection of games, experiments, and things I’ve built.</p></div><div class="steam-featured-section">
+              <div class="steam-section-title">In the spotlight</div>
               ${this.renderSteamHero(featured[0] || all[0])}
 
               <div class="steam-carousel-nav">
@@ -234,7 +225,7 @@ class MyProjectsApp {
 
     return `
       <div class="steam-hero-container" id="steamHero" data-project-id="${project.id}">
-        <div class="steam-hero-media">
+        <div class="steam-hero-media" role="button" tabindex="0" aria-label="View ${project.title}" onclick="window.PortfolioApps['My Projects'].openSteamDetail(this.closest('.steam-hero-container').dataset.projectId)" onkeydown="if(event.key === 'Enter' || event.key === ' '){event.preventDefault();this.click()}">
           <img src="${mainImage}" alt="${this.getImageDescription(project, 0)}" loading="lazy" onerror="this.style.display='none'">
         </div>
 
@@ -266,7 +257,7 @@ class MyProjectsApp {
     const extraImages = this.getExtraImages(project);
 
     return `
-      <div class="steam-game-card" data-project-id="${project.id}" onclick="window.PortfolioApps['My Projects'].openSteamDetail('${project.id}')">
+      <div class="steam-game-card" role="button" tabindex="0" onkeydown="if(event.target === this && (event.key === 'Enter' || event.key === ' ')){event.preventDefault();this.click()}" data-project-id="${project.id}" onclick="window.PortfolioApps['My Projects'].openSteamDetail('${project.id}')">
         <div class="steam-game-thumb">
           <img src="${mainImage}" alt="${this.getImageDescription(project, 0)}" loading="lazy" onerror="this.style.display='none'">
 

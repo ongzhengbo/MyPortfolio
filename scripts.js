@@ -21,7 +21,7 @@ class DesktopApp {
     // Per-app default sizes (width, height) - fully customizable
     this.appSizes = {
       'About Me': { width: 600, height: 520, minWidth: 400, minHeight: 350 },
-      'My Projects': { width: 820, height: 620, minWidth: 500, minHeight: 400 },
+      'My Projects': { width: 1080, height: 760, minWidth: 500, minHeight: 400 },
       'Certificate': { width: 700, height: 580, minWidth: 450, minHeight: 380 },
       'Demo Reel': { width: 900, height: 560, minWidth: 560, minHeight: 380 }
     };
@@ -29,16 +29,49 @@ class DesktopApp {
     // Per-window decoration config: image, position, scale
     // Format: { image: 'path', top: 'px/%', right: 'px/%', width: 'px', height: 'px', opacity: 0-1 }
     this.windowDecor = {
-      'About Me':       { image: 'assets/decor/tigerIcon1.png',    top: '-160px',  right: '370px',  width: '200px', height: '200px', opacity: 1 },
-      'My Projects':    { image: 'assets/decor/tigerIcon2.png', top: '-100px',  right: '500px', width: '200px', height: '200px', opacity: 1 },
-      'Certificate':    { image: 'assets/decor/tigerIcon4.png',     top: '-120px',  right: '250px',  width: '200px',  height: '200px',  opacity: 1 },
-      'Demo Reel':      { image: 'assets/decor/tigerIcon3.png',     top: '-115px',  right: '110px', width: '150px', height: '150px', opacity: 1 }
+      'About Me': { image: 'assets/decor/tigerIcon1.png', top: '-64px', right: '144px', width: '80px', height: '68px', opacity: 1 },
+      'My Projects': { image: 'assets/decor/tigerIcon2.png', top: '-83px', right: '144px', width: '80px', height: '86px', opacity: 1 },
+      'Certificate': { image: 'assets/decor/tigerIcon4.png', top: '-41px', right: '144px', width: '100px', height: '48px', opacity: 1 },
+      'Demo Reel': { image: 'assets/decor/tigerIcon3.png', top: '-63px', right: '144px', width: '90px', height: '68px', opacity: 1 }
     };
 
     this.resizedWindow = null;
     this.resizeDirection = null;
     this.resizeStart = { x: 0, y: 0, width: 0, height: 0, left: 0, top: 0 };
 
+    this.mobileQuery = window.matchMedia('(max-width: 700px)');
+    this.mobileQuery.addEventListener('change', () => {
+      if (this.mobileQuery.matches) {
+        const top = this.getTopWindow();
+        if (top) this.bringToFront(top);
+      } else {
+        document.body.classList.remove('mobile-app-open');
+        this.openWindows.forEach(win => win.classList.remove('mobile-active'));
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (this.mobileQuery.matches) return;
+      this.openWindows.forEach(win => {
+        if (win.classList.contains('maximized')) return;
+        win.style.minWidth = Math.min(this.appSizes[win.dataset.app]?.minWidth || 400, innerWidth - 32) + 'px';
+        win.style.width = Math.min(parseFloat(win.style.width), innerWidth - 32) + 'px';
+        win.style.height = Math.min(parseFloat(win.style.height), innerHeight - 128) + 'px';
+        win.style.left = Math.max(16, Math.min(parseFloat(win.style.left), innerWidth - win.offsetWidth - 16)) + 'px';
+        win.style.top = Math.max(52, Math.min(parseFloat(win.style.top), innerHeight - win.offsetHeight - 88)) + 'px';
+      });
+    });
+    document.getElementById('enter-portfolio').addEventListener('click', () => this.enterDesktop());
+    document.getElementById('mobile-home').addEventListener('click', () => this.goHome());
+    document.getElementById('brand-home').addEventListener('click', e => { e.preventDefault(); this.goHome(); });
+    document.querySelectorAll('[data-open-app]').forEach(button => button.addEventListener('click', () => this.openWindow(button.dataset.openApp)));
+    document.getElementById('overboard-spotlight').addEventListener('click', () => {
+      this.openWindow('My Projects');
+      window.PortfolioApps['My Projects'].openSteamDetail('overboard');
+    });
+    document.querySelectorAll('.start-menu-item').forEach(item => {
+      item.tabIndex = 0; item.setAttribute('role', 'button');
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.click(); } });
+    });
     this.initializeLogin();
     this.initializeDesktopIcons();
     this.initializeTaskbar();
@@ -160,6 +193,7 @@ class DesktopApp {
       const day = String(now.getDate()).padStart(2, '0');
       const year = now.getFullYear();
 
+      document.getElementById('mobile-clock').textContent = `${hours}:${minutes}`;
       document.getElementById('clock').textContent = `${hours}:${minutes}`;
       document.getElementById('date').textContent = `${month}/${day}/${year}`;
     };
@@ -182,6 +216,7 @@ class DesktopApp {
 openWindow(appName) {
   if (this.openWindows.has(appName)) {
     const existing = this.openWindows.get(appName);
+    existing.style.display = 'flex';
     this.bringToFront(existing);
     this.highlightTaskbarApp(appName);
     return;
@@ -220,8 +255,8 @@ openWindow(appName) {
     minHeight: 300
   };
 
-  const taskbarHeight = 56;
-  const screenPadding = 24;
+  const taskbarHeight = 108;
+  const screenPadding = 40;
 
   const finalWidth = Math.min(size.width, window.innerWidth - screenPadding * 2);
   const finalHeight = Math.min(size.height, window.innerHeight - taskbarHeight - screenPadding * 2);
@@ -233,7 +268,8 @@ openWindow(appName) {
 
   const finalTop = Math.max(
     screenPadding,
-    Math.round((window.innerHeight - taskbarHeight - finalHeight) / 2)
+    Math.abs(parseFloat(this.windowDecor[appName]?.top) || 0) + 10,
+    Math.round((window.innerHeight - taskbarHeight - finalHeight) / 2) + 32
   );
 
   // IMPORTANT:
@@ -307,9 +343,25 @@ openWindow(appName) {
     decorEl.style.transform = 'scale(0.8)';
   }
 
+  pauseMedia(windowEl) {
+    windowEl?.querySelectorAll('video, audio').forEach(media => media.pause());
+  }
+
+  goHome() {
+    this.openWindows.forEach(win => {
+      win.classList.remove('mobile-active');
+      win.style.display = 'none';
+      this.pauseMedia(win);
+    });
+    document.body.classList.remove('mobile-app-open');
+    document.querySelectorAll('.taskbar-app').forEach(button => button.classList.remove('active'));
+  }
+
   closeWindow(appName) {
     const windowEl = this.openWindows.get(appName);
     if (windowEl) {
+      this.pauseMedia(windowEl);
+      if (windowEl.classList.contains('mobile-active')) document.body.classList.remove('mobile-app-open');
       // Swap/fade decoration before closing
       this.swapDecorOnClose(appName);
 
@@ -327,6 +379,14 @@ openWindow(appName) {
   }
 
   bringToFront(windowEl) {
+    if (this.mobileQuery.matches) {
+      this.openWindows.forEach(win => {
+        win.classList.toggle('mobile-active', win === windowEl);
+        if (win !== windowEl) this.pauseMedia(win);
+      });
+      windowEl.style.display = 'flex';
+      document.body.classList.add('mobile-app-open');
+    }
     this.topZIndex += 1;
     windowEl.style.zIndex = this.topZIndex;
     const appName = this.getAppNameFromWindow(windowEl);
@@ -368,6 +428,8 @@ openWindow(appName) {
     const windowEl = this.openWindows.get(appName);
     if (windowEl) {
       windowEl.style.display = 'none';
+      this.pauseMedia(windowEl);
+      if (windowEl.classList.contains('mobile-active')) { windowEl.classList.remove('mobile-active'); document.body.classList.remove('mobile-app-open'); }
       this.unhighlightTaskbarApp(appName);
     }
   }
@@ -434,7 +496,7 @@ openWindow(appName) {
   setupResizeHandles(windowEl) {
     windowEl.querySelectorAll('.resize-handle').forEach(handle => {
       handle.addEventListener('mousedown', (e) => {
-        if (windowEl.classList.contains('maximized')) return;
+        if (this.mobileQuery.matches || windowEl.classList.contains('maximized')) return;
         e.preventDefault();
         e.stopPropagation();
 
@@ -548,7 +610,7 @@ openWindow(appName) {
     let topWin = null;
     this.openWindows.forEach((el) => {
       const z = parseInt(el.style.zIndex || 0);
-      if (z > topZ) {
+      if (el.style.display !== 'none' && z > topZ) {
         topZ = z;
         topWin = el;
       }
@@ -621,6 +683,8 @@ document.addEventListener('DOMContentLoaded', () => {
   app.initializeGlobalMouse();
 
   document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'Escape') { if (app.mobileQuery.matches) app.goHome(); else app.closeStartMenu(); }
     if (e.key.toLowerCase() === 'd') {
       const existing = document.getElementById('window-Demo-Reel');
       if (!existing) {

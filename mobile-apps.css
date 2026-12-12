@@ -1,0 +1,106 @@
+/* The phone apps fill the display; the Windows chrome stays on desktop. */
+.ios-app-header, .ios-app-tabs, .ios-project-filters { display: none; }
+.demo-playlist-item > img { display: none; }
+@media (max-width: 700px) {
+  :root { --steam-bg: #111214; --steam-bg-dark: #111214; --steam-bg-card: #212226; --steam-bg-card-hover: #282a30; --steam-accent: #b7dfff; --steam-text: #e2e2e7; --steam-text-bright: #fafafa; --steam-text-dim: #a4a5ad; --steam-border: #34353a; --steam-border-light: #595c64; }
+  .mobile-app-open #desktop { background: #111214; }
+  .mobile-app-open .mobile-status { position: fixed; inset: 0 0 auto; height: calc(55px + env(safe-area-inset-top)); padding-top: calc(8px + env(safe-area-inset-top)); color: #f5f5f7; background: #111214; }
+  .mobile-app-open .dynamic-island { display: none; }
+  .mobile-app-open .status-symbols svg { stroke: #f5f5f7; fill: #f5f5f7; }
+  .mobile-app-open .status-symbols svg path { fill: none; }
+  .mobile-app-open .status-symbols i { border-color: #ffffff70; }
+  .mobile-app-open .status-symbols i::before, .mobile-app-open .status-symbols i::after { background: #f5f5f7; }
+  .window, .window.maximized { border-radius: 0 !important; background: #111214; box-shadow: none; }
+  .window > .window-header { display: none; }
+  .window > .window-content { background: #111214 !important; padding-bottom: 108px; scroll-padding-top: 73px; -webkit-overflow-scrolling: touch; }
+  .mobile-app-open #mobile-home { background: #111214; }
+  .mobile-app-open #mobile-home i { background: #f3f3f5; }
+  .ios-app-header { position: sticky; top: 0; z-index: 35; display: flex; align-items: center; justify-content: space-between; min-height: 66px; padding: 9px 17px; background: #111214f2; backdrop-filter: blur(22px); color: #f8f8fa; }
+  .ios-app-brand { display: flex; align-items: center; gap: 9px; }
+  .ios-app-brand img { width: 31px; height: 31px; object-fit: contain; }
+  .ios-app-brand h1 { font-size: 25px; font-weight: 750; letter-spacing: -.8px; }
+  .ios-app-search { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid #ffffff0c; border-radius: 50%; background: #25262b; color: #f8f8fa; }
+  .ios-app-search svg, .ios-app-tabs svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .ios-app-tabs { display: flex; position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: min(360px, calc(100% - 44px)); height: 64px; align-items: center; gap: 4px; padding: 5px; border: 1px solid #ffffff1c; border-top-color: #ffffff35; border-radius: 40px; background: #1a1b20e8; backdrop-filter: blur(25px) saturate(1.4); -webkit-backdrop-filter: blur(25px) saturate(1.4); box-shadow: 0 6px 20px #0005; z-index: 100; }
+  .ios-app-tabs button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; flex: 1; height: 52px; padding: 5px 8px; border: none; border-radius: 32px; background: transparent; color: #bebfc7; font-size: 9px; font-weight: 600; }
+  .ios-app-tabs button[aria-current="page"] { background: #3b3d46; color: #b8e3ff; }
+  .ios-app-tabs button:active { scale: .93; }
+  .ios-project-filters { display: flex; gap: 9px; padding: 7px 16px 16px; overflow-x: auto; scrollbar-width: none; background: #111214; }
+  .ios-project-filters button { border: 1px solid #ffffff0b; border-radius: 24px; background: #24252a; color: #dddde3; padding: 10px 19px; min-height: 39px; font-size: 13px; font-weight: 550; }
+  .ios-project-filters button[aria-pressed="true"] { background: #e8e8ed; color: #16171a; }
+  .projects-heading { display: none; }
+  #window-My-Projects .page-shell, .steam-store-header, .steam-featured-section, .steam-games-section { background: #111214; }
+  .steam-featured-section, .steam-games-section { padding: 10px 0 20px; }
+  .steam-featured-section > .steam-section-title, .steam-games-section > .steam-section-title { margin: 0 18px 14px; font-size: 17px; }
+  .steam-hero-container { border: none; border-radius: 0 0 24px 24px; background: #212226; margin-bottom: 17px; box-shadow: none; }
+  .steam-hero-media { aspect-ratio: 16/10; }
+  .steam-hero-info { background: #212226; padding: 19px 18px; }
+  .steam-hero-title { font-size: 24px; }
+  .steam-hero-desc { font-size: 13px; color: #c3c4cd; }
+  .steam-tag, .steam-game-tag { background: #383a42; color: #d4dfed; border-radius: 7px; }
+  .steam-hero-screenshots { margin: 14px 0; gap: 6px; }
+  .steam-hero-meta { line-height: 1.7; }
+  .steam-games-grid { gap: 25px; }
+  .steam-game-card { border: none; border-radius: 0 0 25px 25px; background: #212226; box-shadow: none; }
+  .steam-game-card:hover { transform: none; }
+  .steam-game-info { padding: 18px; }
+  .steam-game-title { font-size: 21px; }
+  .steam-game-desc { font-size: 13px; }
+  .steam-game-platforms { display: none; }
+  .steam-btn-green, .steam-btn-primary { background: #d2e8ff; color: #12273b; border-radius: 20px; padding: 10px 17px; }
+  .steam-btn-secondary { background: #34363f; color: #e3e8f3; border-color: #454752; border-radius: 20px; }
+  .steam-carousel-dot { background: #565862; }
+  .steam-carousel-dot.active { background: #bcdfff; }
+  .steam-store-header.ios-filtered { display: none !important; }
+  .window:has(.steam-detail-page.active) .ios-project-filters { display: none; }
+  .steam-detail-header { padding: 12px 18px 20px; background: #111214; }
+  .steam-detail-layout { padding: 0; }
+  .steam-detail-media, .steam-detail-desc, .steam-detail-sidebar { background: #212226; color: #dedee6; }
+  .steam-detail-media { border-radius: 0; }
+  .steam-detail-thumbs { margin: 13px 16px; }
+  .steam-detail-desc, .steam-detail-sidebar { margin: 0 16px; border-radius: 22px; }
+  .steam-detail-desc p { color: #c5c6cf; }
+  .steam-detail-desc h3 { color: #f6f6f9; }
+  .steam-detail-meta-value, .steam-detail-title { color: #f6f6f9; }
+  .linkedin-profile { background: #111214; color: #ebebef; }
+  .linkedin-banner { height: 134px; }
+  .linkedin-avatar-wrap { width: 110px; height: 110px; border-color: #111214; }
+  .linkedin-name { color: #f8f8fa; font-size: 27px; }
+  .linkedin-headline, .linkedin-location { color: #b7b8c2; }
+  .linkedin-section { background: #212226; border-color: #ffffff0b; border-radius: 23px; margin: 15px 16px; }
+  .linkedin-section-title, .linkedin-exp-title { color: #f2f2f7; }
+  .linkedin-section-text, .linkedin-exp-list li, .linkedin-exp-company { color: #d1d2db; }
+  .linkedin-exp-date, .linkedin-exp-location { color: #9c9faa; }
+  .linkedin-exp-icon, .linkedin-skill-tag { background: #30323a; color: #e0e2eb; border-color: #454752; }
+  .linkedin-experience-item { border-color: #ffffff13; }
+  .linkedin-btn-primary { background: #c1e2ff; color: #133048; border-color: #c1e2ff; }
+  .linkedin-btn-outline { background: #24262e; color: #c1e2ff; border-color: #535967; }
+  .linkedin-project-info h4 { color: #eee; }
+  .linkedin-project-info p { color: #aaa; }
+  .linkedin-project-card { border-color: #ffffff15; }
+  #window-Certificate .page-shell { background: #111214; }
+  .gallery-toolbar { background: #111214; border-color: #ffffff10; padding: 8px 16px 18px; }
+  .gallery-grid, .gallery-grid.large, .gallery-grid.compact { background: #111214; gap: 3px; padding: 0; }
+  .gallery-photo-item { border-radius: 3px; }
+  .gallery-date-group { padding: 18px 17px 12px; font-size: 23px; letter-spacing: -.6px; }
+  .gallery-date-sub { font-size: 12px; letter-spacing: 0; }
+  .gallery-photo-overlay { background: linear-gradient(transparent,#0009); }
+  .gallery-photo-title { white-space: normal; }
+  .photo-viewer-overlay { background: #101114f7; }
+  #window-Demo-Reel { border: none !important; }
+  .demo-player-shell { background: #111214; height: auto; min-height: 0; }
+  .demo-player-shell > div:first-child { flex: none !important; }
+  .demo-video-area { aspect-ratio: 16/10; min-height: 0; background: black; }
+  .demo-video-area video { width: 100%; height: 100%; object-fit: contain; }
+  .demo-video-title { top: 12px; padding: 7px 12px; border-radius: 18px; font-size: 12px; }
+  .demo-controls { display: none; }
+  .demo-playlist { background: #111214; border: 0; flex: none; }
+  .demo-playlist-header { background: #111214; color: #f2f2f5; font-size: 17px; font-weight: 650; text-transform: none; letter-spacing: -.3px; border: 0; padding: 23px 18px 16px; }
+  .demo-playlist-item { display: flex; flex-wrap: wrap; gap: 0; padding: 0 0 20px; margin-bottom: 23px; border: none; border-radius: 0 0 24px 24px; background: #212226; color: #ececf3; }
+  .demo-playlist-item.active { background: #262b34; border: none; color: #c5e6ff; }
+  .demo-playlist-item > img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; margin-bottom: 16px; }
+  .demo-playlist-item .pl-num { width: 40px; padding-left: 12px; font-size: 12px; }
+  .demo-playlist-item > span:last-child { font-size: 18px; font-weight: 650; }
+  .switcher-preview .ios-app-header { position: relative; }
+  .switcher-preview .window-content { padding-bottom: 0; }
+}

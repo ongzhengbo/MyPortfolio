@@ -1,0 +1,391 @@
+/* A personal desktop, and a pocket-sized home screen. */
+:root { --ink: #30291e; --cream: #fff9ed; --muted: #776d5b; --amber: #efad29; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; height: 100dvh; color: var(--ink); }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid #df8c12; outline-offset: 4px; }
+[hidden] { display: none !important; }
+#desktop { background-image: linear-gradient(100deg, rgba(248,241,220,.85), rgba(248,241,220,.27)), url('assets/backgrounds/desktop-bg.png'); background-position: center; }
+#login-screen { background-image: linear-gradient(120deg, rgba(33,32,23,.38), rgba(33,32,23,.12)), url('assets/backgrounds/login-bg.png'); }
+.login-panel { width: min(440px, calc(100% - 40px)); border: 1px solid #ffffff70; background: #fff9edeb; backdrop-filter: blur(24px); border-radius: 32px; padding: 40px; box-shadow: 0 24px 90px #2f2a2530; }
+.login-avatar { width: 98px; height: 98px; border-color: white; box-shadow: 0 8px 28px #55442218; background: #f5dfb6; }
+.welcome-eyebrow, .widget-label { font-size: 10px; font-weight: 750; letter-spacing: 1.8px; }
+.welcome-eyebrow { color: #867351; margin: 4px 0 16px; }
+.login-name { color: var(--ink); text-shadow: none; font-size: 38px; letter-spacing: -1.6px; font-weight: 750; margin-bottom: 28px; }
+.login-name span { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin-top: 10px; }
+.password-wrap, .password-hint { display: none; }
+.enter-portfolio { border: none; background: var(--ink); color: #fff7e7; padding: 17px 24px; border-radius: 16px; width: 100%; cursor: pointer; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; transition: transform .2s, background .2s; }
+.enter-portfolio:hover { background: #59452a; transform: translateY(-2px); }
+.welcome-note { color: var(--muted); font-size: 11px; margin-top: 18px; line-height: 1.6; }
+.desktop-menubar { height: 44px; position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 40px; padding: 0 28px; background: #fff9edc7; backdrop-filter: blur(24px); border-bottom: 1px solid #ffffff80; z-index: 1100; }
+.os-brand { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); text-decoration: none; font-size: 14px; }
+.os-brand img { width: 22px; height: 22px; object-fit: contain; }
+.os-brand span { font-size: 10px; font-weight: 500; letter-spacing: 1.8px; margin-left: 2px; color: var(--muted); }
+.desktop-menubar nav { display: flex; align-items: center; gap: 25px; }
+.desktop-menubar nav button, .desktop-menubar nav a { background: none; border: none; font-size: 12px; color: #514633; text-decoration: none; cursor: pointer; }
+.desktop-menubar nav button:hover, .desktop-menubar nav a:hover { color: #ad6500; }
+.menubar-note { margin-left: auto; color: var(--muted); font-size: 11px; }
+.home-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -54%); width: min(1000px, calc(100% - 112px)); display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+.intro-widget { position: relative; padding: 28px 30px 22px; background: #fff9edf2; border: 1px solid #ffffffd9; border-radius: 28px; min-height: 352px; box-shadow: 0 16px 50px #54452412; overflow: hidden; }
+.intro-topline { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 28px; }
+.widget-label { color: #89754e; }
+.location-label { font-size: 10px; color: var(--muted); }
+.intro-widget h1 { position: relative; z-index: 1; font-size: clamp(24px, 2.5vw, 36px); letter-spacing: -1.4px; font-weight: 750; margin-bottom: 13px; }
+.hello-dot { color: #d99218; }
+.intro-widget p { position: relative; z-index: 1; font-size: clamp(22px, 2.6vw, 35px); line-height: 1.23; font-weight: 400; letter-spacing: -1.2px; }
+.intro-widget em { font-family: Georgia, serif; font-weight: 400; color: #9a671e; }
+.intro-tiger { position: absolute; width: 30px; height: 30px; object-fit: contain; left: 25px; top: 20px; transform: rotate(8deg); }
+.intro-topline > .widget-label { padding-left: 34px; }
+.intro-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 28px; padding-top: 17px; border-top: 1px solid #44371b15; position: relative; z-index: 1; gap: 10px; }
+.intro-footer > span { font-size: 11px; color: var(--muted); }
+.intro-footer button { cursor: pointer; border: 0; background: none; font-size: 12px; color: var(--ink); font-weight: 650; }
+.intro-footer button span { margin-left: 12px; }
+.spotlight-widget { display: flex; flex-direction: column; text-align: left; border: 1px solid #ffffffc9; border-radius: 28px; background: #29291e; overflow: hidden; box-shadow: 0 16px 50px #54452420; cursor: pointer; transition: transform .25s, box-shadow .25s; }
+.spotlight-widget:hover { transform: translateY(-5px); box-shadow: 0 24px 60px #54452430; }
+.spotlight-art { display: block; flex: 1; min-height: 190px; overflow: hidden; }
+.spotlight-art img { width: 100%; height: 100%; max-height: 235px; object-fit: cover; display: block; transition: transform .5s; }
+.spotlight-widget:hover img { transform: scale(1.035); }
+.spotlight-body { display: flex; flex-direction: column; padding: 20px 24px; }
+.spotlight-body .widget-label { color: #d9cda4; display: flex; align-items: center; gap: 9px; font-size: 9px; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #c5d6a0; box-shadow: 0 0 0 3px #c5d6a012; }
+.spotlight-title { display: flex; justify-content: space-between; font-size: 25px; font-weight: 800; letter-spacing: -.6px; margin: 8px 0 5px; color: #fff6df; }
+.spotlight-title > span { font-weight: 400; font-size: 22px; color: #e1c080; }
+.spotlight-description { font-size: 12px; color: #f3e8cf; }
+.spotlight-tags { font-size: 10px; color: #b8b19d; margin-top: 14px; }
+.home-caption { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 2px 5px; }
+.home-caption span:first-child { font-size: 9px; letter-spacing: 2px; font-weight: 700; }
+.home-caption span:last-child { font-size: 11px; color: #5e5947; }
+#desktop-icons { left: 50%; top: calc(50% + 214px); transform: translateX(-50%); flex-direction: row; gap: 20px; }
+.desktop-icon { height: 98px; width: 94px; grid-template-rows: 66px 22px; padding: 4px; background: transparent; border: 1px solid transparent; border-radius: 18px; }
+.desktop-icon:hover { background: #fff9ed94; border-color: #ffffff99; transform: translateY(-3px); }
+.desktop-icon img { width: 52px; height: 52px; filter: drop-shadow(0 5px 6px #46391720); }
+.desktop-icon span { font-size: 11px; color: #3f3726; text-shadow: 0 1px 4px #fff9ed; font-weight: 650; }
+.desktop-icon.selected { outline: none; background: #fff9eda6; border-color: #ffffffb0; }
+#taskbar { inset: auto auto 16px 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 40px); height: 64px; border-radius: 22px; border: 1px solid #ffffffb8; padding: 7px 10px; background: #fff9edb8; backdrop-filter: blur(28px); box-shadow: 0 10px 35px #4b422c20; gap: 4px; }
+#taskbar-pinned { gap: 2px; }
+.taskbar-pin, #start-btn { width: 44px; height: 46px; border-radius: 13px; }
+.taskbar-pin:hover, #start-btn:hover { background: #ffffff99; transform: translateY(-3px); }
+.taskbar-pin img, #start-btn img { width: 30px; height: 30px; }
+.taskbar-divider { background: #51432e20; height: 27px; }
+.taskbar-app { color: var(--ink); background: #ffffff70; font-size: 11px; max-width: 150px; height: 44px; padding: 0 12px; }
+.taskbar-app.active { background: #edb84b40; }
+.taskbar-app.active::after { background: #ba7f16; width: 12px; height: 3px; }
+#taskbar-tray { color: var(--ink); border-color: #51432e20; margin-left: 0; padding: 0 8px; }
+#clock { font-size: 13px; }
+#date { color: var(--muted); font-size: 10px; }
+#start-menu { bottom: 92px; left: max(20px, calc(50% - 300px)); border-radius: 24px; background: #fff9edf5; border-color: #fff; box-shadow: 0 16px 60px #3a321d30; }
+.start-menu-header, .start-menu-footer { border-color: #51432e15; }
+.start-menu-header span, .start-menu-item, #shutdown-btn { color: var(--ink); }
+.start-menu-item:hover { background: #eeddbb70; }
+#shutdown-btn { border-color: #51432e20; }
+.window { border-radius: 18px; border: 1px solid #ffffffc0; box-shadow: 0 28px 90px #30271f38, 0 4px 16px #30271f18; max-height: calc(100dvh - 128px); }
+.window-header { border-radius: 17px 17px 0 0; height: 45px; background: #fff4d8; border-bottom: 1px solid #51432e16; padding: 0 15px; }
+.window-title { color: #4e402b; font-size: 12px; font-weight: 650; }
+.window-content { border-radius: 0 0 17px 17px; min-height: 0; overscroll-behavior: contain; user-select: text; }
+.window-control { color: #766346; width: 30px; height: 30px; border-radius: 9px; }
+.window-control:hover { background: #e9d9b6; }
+.window-close:hover { background: #d76348; color: white; }
+/* Each tiger uses its own image proportions and rests on the window edge. */
+.window.maximized { top: 44px !important; height: calc(100dvh - 124px) !important; border-radius: 14px; }
+.window.maximized .window-header { border-radius: 14px 14px 0 0; }
+.window.maximized .window-content { border-radius: 0 0 14px 14px; }
+.app-bar { height: 58px; }
+.app-bar-title { font-weight: 650; font-size: 18px; }
+.material-card, .linkedin-section { border-radius: 16px; }
+.mobile-status, #mobile-home, .home-page-indicator { display: none; }
+/* Project collection: a warm gallery with the familiar store layout. */
+:root { --steam-bg: #f8f4eb; --steam-bg-dark: #f1ebdf; --steam-bg-card: #fffcf5; --steam-bg-card-hover: #fff8e8; --steam-accent: #916522; --steam-accent-hover: #b58026; --steam-text: #625744; --steam-text-bright: #30291e; --steam-text-dim: #847965; --steam-border: #e2d9c8; --steam-border-light: #cbbb9d; }
+.steam-store-header, .steam-featured-section { background: transparent; }
+.projects-heading { padding: 26px 28px 4px; }
+.projects-heading h1 { font-size: 30px; letter-spacing: -1px; margin: 8px 0 6px; }
+.projects-heading p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.steam-featured-section, .steam-games-section { padding: 22px 28px; }
+.steam-section-title { font-weight: 700; text-transform: none; letter-spacing: .2px; }
+.steam-hero-container { background: #fffcf5; border-radius: 18px; box-shadow: 0 4px 20px #51432e08; min-height: 0; gap: 0; }
+.steam-hero-media { cursor: pointer; min-height: 270px; }
+.steam-hero-media img { object-fit: cover; }
+.steam-hero-info { background: #fffcf5; width: 310px; padding: 22px; }
+.steam-hero-title { font-weight: 800; font-size: 24px; letter-spacing: -.7px; }
+.steam-hero-screenshots img { border-radius: 5px; }
+.steam-tag, .steam-game-tag { color: #705b36; background: #ece3cf; border-radius: 6px; }
+.steam-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.steam-game-card { border-radius: 17px; border-color: var(--steam-border); box-shadow: 0 3px 14px #51432e08; }
+.steam-game-card:hover { transform: translateY(-4px); }
+.steam-game-title { font-weight: 750; }
+.steam-game-desc { line-height: 1.65; }
+.steam-btn-green, .steam-btn-primary { background: #393c2b; color: #fff9e9; border-radius: 9px; font-weight: 600; }
+.steam-btn-green:hover, .steam-btn-primary:hover { background: #596047; color: white; }
+.steam-btn-secondary { color: #625744; background: #eae2d3; border-color: #d5c8b1; border-radius: 9px; }
+.steam-carousel-dot { background: #d5c9b2; border-radius: 4px; width: 20px; height: 5px; }
+.steam-carousel-dot.active { background: #9a732c; }
+.steam-game-hover-panel { display: none; }
+.steam-detail-header { background: #f1ebdf; padding: 22px 28px; }
+.steam-detail-title { font-weight: 800; letter-spacing: -1px; }
+.steam-detail-layout { padding: 24px 28px; gap: 24px; }
+.steam-detail-media, .steam-detail-sidebar, .steam-detail-desc { background: #fffcf5; border-radius: 14px; }
+.steam-detail-media { overflow: hidden; }
+.steam-detail-media img { object-fit: contain; }
+.steam-detail-desc { line-height: 1.8; }
+.steam-detail-sidebar { border-color: var(--steam-border); }
+.steam-detail-desc p + p { margin-top: 14px; }
+.steam-detail-thumbs img { border-radius: 7px; }
+.linkedin-banner-img { background: radial-gradient(ellipse at 80% 0, #edbf69, transparent 70%), #a77943; }
+.linkedin-profile { background: #f6f1e7; }
+.linkedin-banner { height: 150px; }
+.linkedin-section { border-color: #e4ddce; }
+.linkedin-btn-primary { background: #775c2c; border-color: #775c2c; }
+.linkedin-btn-outline { color: #775c2c; border-color: #b7a47c; }
+.linkedin-btn-more { display: none; }
+@media (min-width: 701px) and (max-height: 760px) {
+  .home-content { transform: translate(-50%, -62%); width: min(930px, calc(100% - 90px)); gap: 16px; }
+  .intro-widget { min-height: 280px; padding: 20px 26px; }
+  .intro-topline { margin-bottom: 18px; }
+  .intro-widget p { font-size: 28px; }
+  .intro-footer { margin-top: 18px; }
+  .intro-tiger { width: 25px; height: 25px; top: 13px; left: 22px; }
+  .spotlight-art { min-height: 145px; }
+  .spotlight-art img { max-height: 190px; }
+  .spotlight-body { padding: 14px 20px; }
+  #desktop-icons { top: calc(50% + 150px); }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .menubar-note { display: none; }
+  .home-content { width: calc(100% - 64px); gap: 18px; }
+  .intro-widget { padding: 22px; }
+  .intro-tiger { width: 25px; height: 25px; left: 18px; top: 15px; }
+  .intro-topline .location-label { display: none; }
+  .intro-widget p { font-size: 29px; }
+  .taskbar-app span { display: none; }
+  .steam-games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  body { background: #f4ecd9; }
+  #desktop { background-image: linear-gradient(180deg, #f7efdcad, #d8d8b35c), url('assets/backgrounds/desktop-bg.png'); background-position: 56% center; overflow-y: auto; padding-top: env(safe-area-inset-top); }
+  .desktop-menubar { display: none; }
+  .mobile-status { display: flex; position: relative; align-items: center; justify-content: space-between; height: 55px; padding: 8px 28px 0; font-size: 14px; font-weight: 700; z-index: 1200; pointer-events: none; }
+  .dynamic-island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 108px; height: 29px; border-radius: 30px; background: #24251f; box-shadow: inset -10px 0 10px #000; }
+  .dynamic-island::after { content: ''; position: absolute; right: 12px; top: 11px; width: 7px; height: 7px; border: 2px solid #314043; border-radius: 50%; }
+  .status-symbols { display: flex; gap: 6px; align-items: center; font-size: 8px; }
+  .status-symbols svg { width: 17px; height: 15px; fill: var(--ink); stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+  .status-symbols svg path { fill: none; }
+  .status-symbols i { position: relative; width: 23px; height: 11px; border: 1px solid #30291e70; border-radius: 3px; }
+  .status-symbols i::before { content: ''; position: absolute; inset: 1px; background: var(--ink); border-radius: 1px; }
+  .status-symbols i::after { content: ''; position: absolute; right: -3px; top: 3px; width: 2px; height: 4px; background: #30291e80; border-radius: 1px; }
+  .home-content { position: relative; inset: auto; transform: none; width: auto; margin: 21px 22px 0; gap: 16px; grid-template-columns: 1fr; }
+  .intro-widget { border-radius: 25px; padding: 21px 22px 17px; min-height: 230px; background: #fff9edec; }
+  .intro-topline { margin-bottom: 17px; }
+  .intro-topline .location-label { font-size: 9px; }
+  .widget-label { font-size: 9px; letter-spacing: 1.5px; }
+  .intro-widget h1 { font-size: 27px; letter-spacing: -1px; margin-bottom: 10px; }
+  .intro-widget p { font-size: 26px; line-height: 1.18; letter-spacing: -.8px; }
+  .intro-tiger { width: 27px; height: 27px; left: 17px; top: 14px; }
+  .intro-footer { margin-top: 17px; padding-top: 13px; }
+  .intro-footer > span { font-size: 9px; }
+  .intro-footer button { font-size: 11px; }
+  .spotlight-widget { flex-direction: row; min-height: 130px; border-radius: 24px; }
+  .spotlight-art { width: 39%; min-height: 130px; flex: none; }
+  .spotlight-art img { height: 100%; max-height: none; object-position: 46% center; }
+  .spotlight-body { flex: 1; padding: 18px 15px; justify-content: center; min-width: 0; }
+  .spotlight-body .widget-label { font-size: 7px; letter-spacing: 1.1px; }
+  .spotlight-title { font-size: 20px; margin: 7px 0 6px; }
+  .spotlight-title > span { font-size: 17px; }
+  .spotlight-description { font-size: 10px; line-height: 1.5; }
+  .spotlight-tags { font-size: 8px; margin-top: 10px; }
+  .home-caption { padding: 4px 3px 0; }
+  .home-caption span:first-child { font-size: 8px; }
+  .home-caption span:last-child { font-size: 9px; }
+  #desktop-icons { position: relative; inset: auto; transform: none; margin: 10px 20px 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 7px; }
+  .desktop-icon { width: 100%; height: 91px; grid-template-rows: 63px 20px; padding: 0; border: none; }
+  .desktop-icon img { width: 58px; height: 58px; padding: 9px; background: linear-gradient(145deg, #fffdf7, #f5e6c7); border: 1px solid #ffffffc0; border-radius: 17px; box-shadow: 0 5px 12px #51432e1a; filter: none; }
+  .desktop-icon span { font-size: 10px; font-weight: 550; height: 20px; color: #332d22; }
+  .desktop-icon:hover, .desktop-icon.selected { background: none; transform: none; }
+  .home-page-indicator { display: flex; justify-content: center; gap: 6px; padding: 16px 0 125px; }
+  .home-page-indicator i { width: 5px; height: 5px; background: #393625; border-radius: 50%; }
+  .home-page-indicator i + i { opacity: .25; }
+  #taskbar { position: fixed; left: 18px; right: 18px; bottom: max(20px, env(safe-area-inset-bottom)); transform: none; height: 82px; border-radius: 29px; width: auto; max-width: none; padding: 10px 16px; background: #fff9ed9c; z-index: 1000; }
+  #start-btn, #taskbar-tray, #taskbar-apps, .taskbar-divider { display: none; }
+  #taskbar-pinned { display: flex; width: 100%; justify-content: space-around; padding: 0; gap: 14px; }
+  .taskbar-pin { width: 55px; height: 55px; border-radius: 17px; background: #fffaf0aa; }
+  .taskbar-pin img { width: 38px; height: 38px; }
+  #desktop::after { content: ''; position: fixed; bottom: 7px; left: 50%; transform: translateX(-50%); width: 113px; height: 4px; border-radius: 10px; background: #38382b; z-index: 1100; pointer-events: none; }
+  .window, .window.maximized { position: fixed !important; inset: calc(55px + env(safe-area-inset-top)) 0 calc(51px + env(safe-area-inset-bottom)) !important; width: 100% !important; height: auto !important; min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important; border: none !important; border-radius: 22px 22px 0 0; resize: none; box-shadow: 0 -5px 40px #30291e15; display: none !important; transform: none !important; }
+  .window.mobile-active { display: flex !important; }
+  .window-header, .window.maximized .window-header { cursor: default; height: 49px; background: #fff9ed; border-radius: 22px 22px 0 0; padding: 0 18px; }
+  .window-icon { width: 22px; height: 22px; }
+  .window-title { font-size: 14px; }
+  .window-control { width: 38px; height: 38px; font-size: 24px; }
+  .window-minimize, .window-maximize, .resize-handle, .window::after, .window-decor { display: none !important; }
+  .window-content, .window.maximized .window-content { border-radius: 0; }
+  .mobile-app-open #taskbar, .mobile-app-open #home-content, .mobile-app-open #desktop-icons, .mobile-app-open .home-page-indicator { visibility: hidden; }
+  #mobile-home { position: fixed; inset: auto 0 0; padding-bottom: env(safe-area-inset-bottom); height: calc(51px + env(safe-area-inset-bottom)); width: 100%; background: #fff9edf5; border: none; z-index: 1500; color: var(--ink); cursor: pointer; }
+  .mobile-app-open #mobile-home { display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; }
+  #mobile-home span { font-size: 12px; font-weight: 650; }
+  #mobile-home i { position: absolute; bottom: max(7px, env(safe-area-inset-bottom)); width: 113px; height: 4px; background: #38382b; border-radius: 10px; }
+  .app-bar, #window-My-Projects .app-bar, #window-Certificate .app-bar { display: none; }
+  .app-content { padding: 20px 16px; overflow: visible; }
+  .projects-heading { padding: 23px 20px 2px; }
+  .projects-heading h1 { font-size: 27px; }
+  .projects-heading p { font-size: 12px; }
+  .steam-featured-section, .steam-games-section { padding: 20px; }
+  .steam-hero-container { flex-direction: column; border-radius: 18px; }
+  .steam-hero-media { min-height: 0; aspect-ratio: 16/9; }
+  .steam-hero-info { width: 100%; padding: 18px; }
+  .steam-hero-screenshots { grid-template-columns: repeat(4, minmax(0,1fr)); margin: 10px 0; }
+  .steam-hero-title { font-size: 22px; }
+  .steam-hero-desc { font-size: 12px; }
+  .steam-games-grid { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .steam-game-card { min-width: 0; }
+  .steam-game-thumb { aspect-ratio: 16/9; height: auto; }
+  .steam-game-info { padding: 18px; }
+  .steam-game-desc { min-height: 0; }
+  .steam-detail-header { padding: 19px 20px; }
+  .steam-detail-title { font-size: 27px; }
+  .steam-detail-layout { flex-direction: column; padding: 18px; gap: 18px; }
+  .steam-detail-left, .steam-detail-right { width: 100%; min-width: 0; }
+  .steam-detail-media { aspect-ratio: 16/9; height: auto; }
+  .steam-detail-media img { height: 100%; }
+  .steam-detail-sidebar > img { display: none !important; }
+  .steam-detail-thumbs { overflow-x: auto; }
+  .steam-detail-thumbs img { width: 82px; height: 52px; flex-shrink: 0; }
+  .steam-detail-desc { padding: 18px; font-size: 14px; }
+  .steam-detail-actions a, .steam-detail-actions button { min-height: 44px; }
+  .linkedin-banner { height: 128px; }
+  .linkedin-header { padding: 0 16px; }
+  .linkedin-actions { flex-wrap: wrap; }
+  .linkedin-section { margin: 12px; padding: 20px; }
+  .linkedin-exp-content { min-width: 0; overflow-wrap: anywhere; }
+  .linkedin-experience-item { gap: 12px; }
+  .linkedin-exp-icon { width: 36px; height: 36px; font-size: 20px; }
+  .linkedin-exp-title { font-size: 15px; }
+  .gallery-toolbar { flex-wrap: wrap; gap: 10px; padding: 12px; }
+  .gallery-grid, .gallery-grid.compact { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gallery-grid.large { grid-template-columns: minmax(0,1fr); }
+  .gallery-photo-overlay { opacity: 1; padding: 10px; }
+  .gallery-photo-title { font-size: 12px; }
+  .photo-viewer-content { max-width: calc(100vw - 24px); }
+  .photo-viewer-content img { max-height: 65dvh; }
+  .photo-viewer-close { top: 12px; right: 12px; }
+  .photo-viewer-nav { top: auto; bottom: 20px; width: 44px; height: 44px; }
+  .demo-player-shell { min-height: 100%; height: auto; }
+  .demo-player-shell > div:first-child { flex-direction: column; }
+  .demo-video-area { min-height: 230px; flex: none; aspect-ratio: 16/10; }
+  .demo-video-area video { width: 100%; max-height: 100%; }
+  .demo-playlist { width: 100%; flex: 1; border-left: none; border-top: 1px solid #333; }
+  .demo-playlist-item { min-height: 52px; }
+  .demo-controls { flex-wrap: wrap; gap: 5px; height: auto; min-height: 64px; padding: 10px; }
+  .demo-ctrl-btn { width: 36px; height: 40px; flex-shrink: 0; }
+  .demo-time { min-width: 70px; font-size: 10px; }
+  .demo-progress { min-width: 25px; }
+  .demo-video-title { font-size: 12px; left: 12px; }
+  .login-panel { padding: 34px 28px; border-radius: 30px; }
+  .login-name { font-size: 36px; }
+}
+@media (max-width: 360px) {
+  .home-content { margin: 16px 16px 0; }
+  .intro-widget { padding: 18px; }
+  .intro-widget h1 { font-size: 24px; }
+  .intro-widget p { font-size: 24px; }
+  .intro-tiger { width: 25px; height: 25px; top: 11px; left: 14px; }
+  .location-label { display: none; }
+  .spotlight-body { padding: 15px 12px; }
+  .spotlight-title { font-size: 18px; }
+  #desktop-icons { margin-inline: 14px; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Desktop keeps the original Windows personality. The phone stays its own OS. */
+@media (min-width: 701px) {
+  :root { --steam-bg: #1b2838; --steam-bg-dark: #171a21; --steam-bg-card: #16202d; --steam-bg-card-hover: #1e2d3d; --steam-accent: #66c0f4; --steam-accent-hover: #8ed1f7; --steam-text: #c7d5e0; --steam-text-bright: #fff; --steam-text-dim: #8f98a0; --steam-border: #2a475e; --steam-border-light: #3d6a8e; }
+  #desktop { background-image: url('assets/backgrounds/desktop-bg.png'); background-position: top center; }
+  .desktop-menubar { display: none; }
+  .home-content { display: none; }
+  .intro-widget { background: #182331ed; border-color: #ffffff30; color: #f9f5e9; border-radius: 10px; box-shadow: 0 15px 45px #17212b35; }
+  .intro-topline > .widget-label { color: #f6cb51; }
+  .location-label { color: #abb4bd; }
+  .intro-widget p { font-size: clamp(23px, 2.3vw, 33px); }
+  .intro-widget em, .hello-dot { color: #ffd05d; }
+  .intro-footer { border-color: #ffffff20; }
+  .intro-footer > span { color: #abb4bd; }
+  .intro-footer button { color: #ffe195; }
+  .spotlight-widget { border-radius: 10px; background: #182331; border-color: #ffffff40; box-shadow: 0 15px 45px #17212b35; }
+  .spotlight-body .widget-label { color: #f6cb51; }
+  .spotlight-title { color: white; }
+  .spotlight-title > span { color: #ffd05d; }
+  .spotlight-description { color: #d2dce5; }
+  .spotlight-tags { color: #98aabd; }
+  .home-caption { display: none; }
+  #desktop-icons { top: 16px; left: 16px; transform: none; flex-direction: column; gap: 12px; margin: 0; }
+  .desktop-icon { width: 100px; height: 118px; padding: 8px 6px; border-radius: 10px; grid-template-rows: 78px 28px; }
+  .desktop-icon img { width: 68px; height: 68px; filter: drop-shadow(0 3px 4px #0002); }
+  .desktop-icon span { color: white; font-size: 12px; text-shadow: 0 1px 3px #000, 0 2px 8px #000b; }
+  .desktop-icon:hover { transform: none; border-color: transparent; background: #ffffff26; }
+  .desktop-icon.selected { background: #4285f440; outline: 1px solid #4285f480; }
+  #taskbar { bottom: 0; left: 0; right: 0; transform: none; width: auto; max-width: none; height: 56px; padding: 0 14px; border: none; border-top: 1px solid #ffffff1a; border-radius: 0; background: linear-gradient(180deg, #1e232deb, #0f141ef5); box-shadow: none; gap: 6px; }
+  #taskbar-pinned { display: flex; gap: 4px; }
+  #start-btn, .taskbar-pin { width: 48px; height: 48px; background: transparent; border-radius: 8px; }
+  #start-btn:hover, .taskbar-pin:hover { background: #ffffff1a; transform: none; }
+  #start-btn img, .taskbar-pin img { width: 28px; height: 28px; }
+  .taskbar-divider { display: block; height: 30px; background: #ffffff1a; }
+  #taskbar-apps { flex: 1; }
+  .taskbar-app { color: #ffffffe6; font-size: 13px; background: #ffffff0f; max-width: 220px; padding: 0 14px; }
+  .taskbar-app span { display: inline; }
+  .taskbar-app.active { background: #4285f440; }
+  .taskbar-app.active::after { background: #8ab4f8; width: 20px; }
+  #taskbar-tray { color: #ffffffd9; border-color: #ffffff14; margin-left: 8px; padding: 0 10px; }
+  #clock { font-size: 16px; }
+  #date { color: #ffffff8c; font-size: 12px; }
+  #start-menu { bottom: 56px; left: 0; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #232837f2, #141928fa); border-color: #ffffff1a; box-shadow: 0 -10px 40px #0006; }
+  .start-menu-header, .start-menu-footer { border-color: #ffffff0f; }
+  .start-menu-header span, .start-menu-item, #shutdown-btn { color: white; }
+  .start-menu-item:hover { background: #ffffff14; }
+  #shutdown-btn { border-color: #ffffff1f; }
+  .window { border-radius: 8px; border-color: #00000020; box-shadow: 0 16px 55px #0005, 0 2px 8px #0002; max-height: calc(100dvh - 88px); }
+  .window-header { background: #ffc60a; border-bottom-color: #dbad16; border-radius: 7px 7px 0 0; height: 40px; padding: 0 12px; }
+  .window-title { color: #3c4043; font-weight: 500; font-size: 13px; }
+  .window-control { color: #4b462c; border-radius: 4px; width: 30px; height: 28px; }
+  .window-control:hover { background: #ffffff60; }
+  .window-close:hover { background: #ea4335; color: white; }
+  .window-content { border-radius: 0 0 7px 7px; }
+  .window.maximized { top: 0 !important; height: calc(100dvh - 56px) !important; border-radius: 0; }
+  .window.maximized .window-header, .window.maximized .window-content { border-radius: 0; }
+  #login-screen { background-image: url('assets/backgrounds/login-bg.png'); font-family: 'Segoe UI', system-ui, sans-serif; }
+  .login-panel { width: 360px; padding: 40px 30px; background: none; border: none; border-radius: 0; box-shadow: none; backdrop-filter: none; }
+  .login-avatar { width: 120px; height: 120px; border: 3px solid rgba(255,255,255,.5); background: rgba(255,255,255,.2); box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+  .login-name { margin: 0 0 24px; color: white; font-size: 28px; font-weight: 500; letter-spacing: .5px; text-shadow: 0 2px 4px rgba(0,0,0,.9), 0 4px 12px rgba(0,0,0,.8), 0 0 18px rgba(0,0,0,.7); }
+  .login-name::after { content: ' Portfolio'; }
+  .login-name span, .welcome-eyebrow, .welcome-note, .enter-portfolio { display: none; }
+  .password-wrap, .password-hint { display: block; }
+  .projects-heading .widget-label { color: #8bb4cc; }
+  .projects-heading h1 { color: white; }
+  .projects-heading p { color: #9eafbe; }
+  .steam-store-header { background: linear-gradient(180deg, #1b2838, #0f1922); }
+  .steam-hero-container { background: #16202d; border-radius: 6px; }
+  .steam-hero-info { background: linear-gradient(180deg, #2a475e4d, #16202d80); }
+  .steam-tag, .steam-game-tag { color: #c7d5e0; background: #ffffff1a; border-radius: 3px; }
+  .steam-game-card { border-radius: 6px; }
+  .steam-btn-green { background: linear-gradient(180deg, #75b022, #588a1b); color: #d2efa9; border-radius: 3px; }
+  .steam-btn-green:hover { background: #75b022; }
+  .steam-btn-primary { background: #4192c0; color: white; border-radius: 4px; }
+  .steam-btn-primary:hover { background: #66c0f4; }
+  .steam-btn-secondary { color: #c7d5e0; background: #ffffff1a; border-color: #2a475e; border-radius: 4px; }
+  .steam-carousel-dot { background: #ffffff30; }
+  .steam-carousel-dot.active { background: #ffffff80; }
+  .steam-detail-header { background: #171a21; }
+  .steam-detail-media, .steam-detail-sidebar, .steam-detail-desc { background: #16202d; border-radius: 6px; }
+  .linkedin-banner-img { background: linear-gradient(135deg, #0a66c2, #0077b5 40%, #00a0dc); }
+  .linkedin-profile { background: #f3f2ef; }
+  .linkedin-btn-primary { background: #0a66c2; border-color: #0a66c2; }
+  .linkedin-btn-outline { color: #0a66c2; border-color: #0a66c2; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .home-content { width: calc(100% - 190px); left: calc(50% + 55px); grid-template-columns: 1fr; gap: 16px; }
+  .intro-widget { min-height: 250px; padding: 22px; }
+  .intro-widget p { font-size: 27px; }
+  .intro-topline { margin-bottom: 14px; }
+  .spotlight-widget { flex-direction: row; min-height: 140px; }
+  .spotlight-art { flex: none; width: 42%; min-height: 140px; }
+  .spotlight-art img { max-height: none; height: 100%; }
+  .spotlight-body { justify-content: center; }
+  .taskbar-app span { display: none; }
+}
